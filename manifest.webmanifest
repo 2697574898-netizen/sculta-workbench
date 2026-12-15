@@ -1,0 +1,16 @@
+{
+  "name": "Sculta 建模工作台",
+  "short_name": "Sculta工作台",
+  "description": "浏览器内 Sculta 3D 建模工作台：脚本建模、导出 GLB/STEP/STL/3MF/OBJ/SVG/PNG、工艺校验与查询。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14171c",
+  "theme_color": "#14171c",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
