@@ -92,6 +92,12 @@
         <button id="importAsset" class="small">导入网格资产</button>
         <input type="file" id="assetInput" accept=".glb,.obj,.stl" style="display:none">
       </div>
+      <div class="row" style="margin-top:8px;">
+        <button id="saveScript" class="small">保存脚本</button>
+        <button id="loadScript" class="small">载入脚本</button>
+        <button id="clearDraft" class="small">清空草稿</button>
+        <input type="file" id="scriptInput" accept=".sculta,.txt,.pipe" style="display:none">
+      </div>
     </div>
 
     <div class="group">
@@ -1012,7 +1018,32 @@ $("#reset").onclick=()=>{$("#viewer").resetTurntableRotation(0);$("#viewer").cam
 let bgIdx=0;const bgs=["#1a1e24","#f2f3f5","#2b3a2f","#20243a"];
 $("#bg").onclick=()=>{bgIdx=(bgIdx+1)%bgs.length;$("#viewer").style.background=bgs[bgIdx];};
 
-$("#code").value=EXAMPLE;
+/* 脚本草稿：自动保存到浏览器本地，刷新不丢 */
+const DRAFT_KEY="sculta-wb-draft";
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,$("#code").value);}catch(e){}}
+$("#code").addEventListener("input",saveDraft);
+
+/* 保存脚本：下载为 .sculta 文本文件 */
+$("#saveScript").onclick=()=>{
+  const txt=$("#code").value;
+  if(!txt.trim()){log("脚本是空的，没东西可保存",1);return;}
+  download(new Blob([txt],{type:"text/plain;charset=utf-8"}),"model.sculta");
+  log("已保存脚本 model.sculta");
+};
+/* 载入脚本：选本地文件读回 */
+$("#loadScript").onclick=()=>$("#scriptInput").click();
+$("#scriptInput").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{$("#code").value=r.result;saveDraft();log("已载入脚本："+f.name);};
+  r.readAsText(f);
+  e.target.value="";
+};
+$("#clearDraft").onclick=()=>{localStorage.removeItem(DRAFT_KEY);$("#code").value="";log("已清空草稿");};
+
+/* 初始化：优先恢复草稿，否则填示例 */
+const draft=localStorage.getItem(DRAFT_KEY);
+$("#code").value=(draft&&draft.trim())?draft:EXAMPLE;
 initEngine().catch(e=>log("引擎加载失败："+(e.message||e),1));
 </script>
 <script>
