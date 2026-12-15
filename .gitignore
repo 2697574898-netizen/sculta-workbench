@@ -3,3 +3,6 @@ node_modules/
 *.log
 dist/
 www/
+apk-build/
+android/
+.gradle/

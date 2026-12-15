@@ -37,7 +37,7 @@
 ## 部署 / 打包
 
 - 网页托管（GitHub Pages / Vercel 等）：见 [docs/deploy.md](docs/deploy.md)
-- 安卓 APK 打包方案：见 [docs/apk.md](docs/apk.md)
+- 安装包可行性与 APK 打包准备：见 [docs/packaging.md](docs/packaging.md)（IPA 因苹果封闭本机不做）
 
 ## 协议
 
